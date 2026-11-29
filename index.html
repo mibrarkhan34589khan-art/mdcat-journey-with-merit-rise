@@ -1,454 +1,381 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<meta name="description" content="MDCAT Journey with Merit Rise - Practice MDCAT MCQs, track your performance and improve your preparation.">
-
 <title>MDCAT Journey with Merit Rise</title>
-
 <style>
-:root {
-  --blue: #155eaa;
-  --navy: #10345f;
-  --cyan: #16b8d4;
-  --light: #eff8ff;
-  --text: #20334b;
-  --muted: #68788b;
-  --border: #e3eaf1;
+:root{
+  --navy:#102b55;
+  --blue:#1769e8;
+  --cyan:#18b9d5;
+  --bg:#f5f8fd;
+  --muted:#718096;
+  --border:#e6edf5;
 }
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:#182b49;
 }
-
-html {
-  scroll-behavior: smooth;
+header{
+  background:linear-gradient(110deg,#102b55,#1769e8);
+  color:white;
+  padding:15px 18px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  position:sticky;
+  top:0;
+  z-index:10;
+  box-shadow:0 3px 14px #102b5522;
 }
-
-body {
-  font-family: Arial, sans-serif;
-  background: #ffffff;
-  color: var(--text);
-  line-height: 1.6;
+.menu-btn{
+  border:0;background:#ffffff20;color:white;
+  font-size:25px;padding:5px 10px;border-radius:8px;
+  cursor:pointer;
 }
-
-header {
-  background: var(--navy);
-  color: white;
-  padding: 16px 6%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+.brand{font-size:17px;font-weight:800;line-height:1.3}
+.brand small{display:block;font-size:10px;letter-spacing:2px;color:#c8e8ff}
+.header-right{margin-left:auto;font-size:12px;color:#e6f3ff}
+main{max-width:1150px;margin:auto;padding:20px 15px 50px}
+.welcome{
+  background:linear-gradient(120deg,#e6f3ff,#f5fbff);
+  border:1px solid #d9eaff;border-radius:18px;
+  padding:22px;margin-bottom:18px;
 }
-
-.logo {
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: .5px;
+.welcome h1{font-size:25px;margin:0 0 8px;color:#102b55}
+.welcome p{color:#60738d;margin:0;line-height:1.6}
+.section-title{font-size:18px;font-weight:800;margin:24px 0 13px;color:#18365f}
+.top-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;
 }
-
-.logo span {
-  color: #48d4ef;
+.mini-card,.card,.panel{
+  background:white;border:1px solid var(--border);
+  border-radius:16px;padding:16px;
+  box-shadow:0 4px 15px #1a47700b;
 }
-
-nav {
-  display: flex;
-  align-items: center;
-  gap: 22px;
+.mini-card h3{font-size:13px;margin:0 0 10px;color:#405674}
+.mini-score{font-size:25px;font-weight:800;color:#1769e8}
+.mini-sub{font-size:11px;color:var(--muted);margin-top:4px}
+.mini-bars{display:flex;gap:5px;margin-top:12px;height:7px}
+.mini-bars i{display:block;border-radius:10px;flex:1}
+.gauge-panel{
+  background:white;border:1px solid var(--border);
+  border-radius:18px;padding:20px;text-align:center;
 }
-
-nav a {
-  color: white;
-  text-decoration: none;
-  font-size: 14px;
+.gauge-wrap{position:relative;max-width:360px;margin:8px auto 0}
+.gauge-wrap svg{width:100%;display:block;overflow:visible}
+.gauge-number{
+  position:absolute;left:0;right:0;top:57%;
+  transform:translateY(-50%);font-size:38px;
+  font-weight:900;color:#18365f;
 }
-
-.menu-btn {
-  display: none;
-  border: 0;
-  background: transparent;
-  color: white;
-  font-size: 27px;
+.gauge-number small{display:block;font-size:11px;color:#8190a5;font-weight:500}
+.needle{
+  transform-origin:180px 155px;
+  transform:rotate(-90deg);
+  transition:transform .8s ease;
 }
-
-.hero {
-  margin: 28px auto;
-  width: 90%;
-  max-width: 1150px;
-  padding: 65px 25px;
-  border-radius: 20px;
-  text-align: center;
-  color: white;
-  background: linear-gradient(125deg, #10345f, #1679bf);
+.gauge-label{font-size:12px;color:#718096;margin-top:-4px}
+.gauge-controls{display:flex;justify-content:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.gauge-controls button,.action-btn{
+  border:0;background:#1769e8;color:white;
+  border-radius:9px;padding:10px 14px;font-weight:700;cursor:pointer;
 }
-
-.hero .tag {
-  color: #a9edff;
-  font-size: 13px;
-  font-weight: bold;
-  letter-spacing: 1.5px;
+.gauge-controls button.secondary{background:#eaf2ff;color:#1769e8}
+.subject-grid{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:10px;
 }
-
-.hero h1 {
-  font-size: clamp(30px, 5vw, 48px);
-  margin: 15px 0;
-  line-height: 1.2;
+.subject{
+  background:white;border:1px solid var(--border);
+  border-radius:15px;padding:13px 8px;text-align:center;
 }
-
-.hero p {
-  max-width: 620px;
-  margin: 0 auto 20px;
-  color: #e4f3ff;
+.ring{
+  --p:50;
+  width:65px;height:65px;border-radius:50%;
+  margin:2px auto 9px;
+  display:grid;place-items:center;
+  background:conic-gradient(#16b978 calc(var(--p)*1%),#e9eff5 0);
+  position:relative;
 }
-
-.btn {
-  display: inline-block;
-  padding: 13px 22px;
-  background: white;
-  color: var(--blue);
-  border-radius: 9px;
-  font-weight: bold;
-  text-decoration: none;
-  margin: 7px;
+.ring:before{
+  content:"";position:absolute;inset:7px;background:white;border-radius:50%;
 }
-
-.btn-outline {
-  border: 1px solid white;
-  color: white;
-  background: transparent;
+.ring span{position:relative;font-size:13px;font-weight:800}
+.subject b{font-size:11px;display:block}
+.subject small{font-size:10px;color:var(--muted)}
+.feature-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
 }
-
-.container {
-  width: 90%;
-  max-width: 1150px;
-  margin: 45px auto;
+.feature{
+  background:white;border:1px solid var(--border);
+  border-radius:15px;padding:17px;min-height:125px;
+  cursor:pointer;transition:.2s;
 }
-
-.section-title {
-  text-align: center;
-  margin-bottom: 25px;
+.feature:hover{transform:translateY(-3px);box-shadow:0 8px 20px #1a477018}
+.feature .emoji{font-size:25px}
+.feature h3{font-size:14px;margin:10px 0 5px}
+.feature p{font-size:11px;color:var(--muted);line-height:1.5;margin:0}
+.tag{font-size:9px;color:#1769e8;background:#edf5ff;padding:4px 7px;border-radius:20px;display:inline-block;margin-top:9px}
+.panel{margin-top:14px}
+.panel h3{margin:0 0 8px;font-size:16px}
+.panel p{color:var(--muted);font-size:12px;line-height:1.6}
+.menu-overlay{
+  position:fixed;inset:0;background:#071a35a6;
+  z-index:20;display:none;
 }
-
-.section-title h2 {
-  font-size: 27px;
-  color: var(--navy);
+.menu-overlay.show{display:block}
+.drawer{
+  position:fixed;z-index:21;left:0;top:0;bottom:0;
+  width:min(82%,360px);background:white;
+  transform:translateX(-105%);transition:.25s;
+  padding:20px;box-shadow:8px 0 30px #0002;overflow:auto;
 }
-
-.section-title p {
-  color: var(--muted);
-  font-size: 14px;
-  margin-top: 6px;
+.drawer.open{transform:translateX(0)}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.drawer-head b{color:#12345f}
+.close-btn{border:0;background:#edf3fa;border-radius:8px;padding:8px 12px;font-size:18px}
+.drawer a{
+  display:block;text-decoration:none;color:#29415f;
+  padding:13px 10px;border-radius:9px;font-size:14px;
+  margin:4px 0;cursor:pointer;
 }
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 17px;
+.drawer a:hover{background:#edf5ff;color:#1769e8}
+.drawer-label{font-size:10px;color:#91a0b3;letter-spacing:1.5px;margin:20px 10px 7px}
+.drawer-foot{font-size:11px;color:#8190a5;margin-top:30px;border-top:1px solid var(--border);padding-top:15px}
+.modal{
+  display:none;position:fixed;inset:0;background:#071a3588;
+  z-index:30;align-items:center;justify-content:center;padding:15px;
 }
-
-.card {
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 22px;
-  background: white;
-  transition: .2s;
+.modal.show{display:flex}
+.modal-box{
+  background:white;border-radius:18px;padding:22px;
+  max-width:500px;width:100%;max-height:85vh;overflow:auto;
 }
-
-.card:hover {
-  border-color: var(--cyan);
-  transform: translateY(-3px);
+.modal-box h2{font-size:19px;margin:0 0 12px}
+.modal-box p{font-size:13px;color:#718096;line-height:1.6}
+.modal-box select,.modal-box input{
+  width:100%;padding:12px;border:1px solid var(--border);
+  border-radius:9px;margin:7px 0 12px;background:white;
 }
-
-.card-icon {
-  font-size: 27px;
-  margin-bottom: 10px;
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:15px}
+.modal-actions button{padding:10px 15px;border:0;border-radius:9px;cursor:pointer}
+footer{text-align:center;color:#8796a9;font-size:11px;padding:25px}
+@media(max-width:650px){
+  main{padding:14px 11px 35px}
+  .welcome h1{font-size:21px}
+  .feature-grid{grid-template-columns:repeat(2,1fr);gap:9px}
+  .feature{padding:13px;min-height:125px}
+  .subject-grid{grid-template-columns:repeat(3,1fr);gap:8px}
+  .subject{padding:11px 5px}
+  .header-right{font-size:10px}
 }
-
-.card h3 {
-  color: var(--blue);
-  font-size: 17px;
-  margin-bottom: 7px;
-}
-
-.card p {
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.status {
-  display: inline-block;
-  margin-top: 13px;
-  font-size: 11px;
-  color: #1473a8;
-  background: #e9f7ff;
-  padding: 4px 9px;
-  border-radius: 20px;
-}
-
-.ai-section {
-  background: var(--light);
-  border: 1px solid #d8edfb;
-  border-radius: 17px;
-  padding: 30px;
-  text-align: center;
-}
-
-.ai-section h2 {
-  color: var(--navy);
-  margin-bottom: 10px;
-}
-
-.ai-section p {
-  color: var(--muted);
-  max-width: 650px;
-  margin: auto;
-}
-
-footer {
-  background: var(--navy);
-  color: white;
-  text-align: center;
-  padding: 28px 15px;
-  margin-top: 55px;
-}
-
-footer p {
-  color: #d3e7fa;
-  font-size: 13px;
-  margin-top: 7px;
-}
-
-@media(max-width: 750px) {
-  nav {
-    display: none;
-    position: absolute;
-    top: 65px;
-    left: 0;
-    width: 100%;
-    background: var(--navy);
-    padding: 20px;
-    flex-direction: column;
-    z-index: 5;
-  }
-
-  nav.open {
-    display: flex;
-  }
-
-  .menu-btn {
-    display: block;
-  }
-
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .hero {
-    padding: 45px 18px;
-  }
-}
-
-@media(max-width: 430px) {
-  .grid {
-    grid-template-columns: 1fr;
-  }
-
-  .container {
-    margin: 32px auto;
-  }
+@media(max-width:360px){
+  .feature-grid{grid-template-columns:1fr 1fr}
+  .brand{font-size:14px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="logo">MDCAT JOURNEY <span>✦</span></div>
-
-  <button class="menu-btn" onclick="toggleMenu()"
-    aria-label="Open navigation">☰</button>
-
-  <nav id="navigation">
-    <a href="#home" onclick="closeMenu()">Home</a>
-    <a href="#practice" onclick="closeMenu()">Practice Zone</a>
-    <a href="#features" onclick="closeMenu()">Features</a>
-    <a href="#analyst" onclick="closeMenu()">AI Analyst</a>
-  </nav>
+  <button class="menu-btn" onclick="openMenu()" aria-label="Open menu">☰</button>
+  <div class="brand">MDCAT JOURNEY <small>WITH MERIT RISE</small></div>
+  <div class="header-right">STUDENT DASHBOARD</div>
 </header>
 
-<section class="hero" id="home">
-  <div class="tag">WITH MERIT RISE</div>
+<div class="menu-overlay" id="overlay" onclick="closeMenu()"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <b>MDCAT Journey with Merit Rise</b>
+    <button class="close-btn" onclick="closeMenu()">✕</button>
+  </div>
+  <div class="drawer-label">MAIN MENU</div>
+  <a onclick="goHome()">🏠 Dashboard</a>
+  <a onclick="openFeature('MCQs Practice')">📝 MCQs Practice</a>
+  <a onclick="openFeature('Quiz Generator')">⚙️ Smart Test Generator</a>
+  <a onclick="openFeature('Mistakes Diary')">📕 Mistakes Diary</a>
+  <a onclick="openFeature('Past Quizzes')">📊 Past Quizzes</a>
+  <div class="drawer-label">PERFORMANCE</div>
+  <a onclick="openFeature('Score Predictor')">🎯 Score Predictor</a>
+  <a onclick="openFeature('Strengths & Weaknesses')">📈 Strengths & Weaknesses</a>
+  <a onclick="openFeature('Bookmarks')">🔖 Bookmarks</a>
+  <a onclick="openFeature('Reports')">📅 Daily & Weekly Reports</a>
+  <div class="drawer-label">SMART FEATURES</div>
+  <a onclick="openFeature('Smart Revision')">🧠 Smart Revision</a>
+  <a onclick="openFeature('Personal AI Study Analyst')">🤖 Personal AI Study Analyst</a>
+  <div class="drawer-foot">Prepare. Practice. Progress.<br>Merit Rise</div>
+</aside>
 
-  <h1>Your MDCAT Journey<br>Starts Here.</h1>
+<main id="home">
+  <section class="welcome">
+    <h1>Your MDCAT Journey Starts Here!</h1>
+    <p>Practice smarter, understand your mistakes and track your progress every day.</p>
+  </section>
 
-  <p>
-    Practice smarter, understand your mistakes,
-    track your progress and prepare with confidence.
-  </p>
-
-  <a href="#practice" class="btn">Explore Practice Zone</a>
-  <a href="#features" class="btn btn-outline">Explore Features</a>
-</section>
-
-<section class="container" id="practice">
-  <div class="section-title">
-    <h2>Practice Zone</h2>
-    <p>Your preparation, organized in one place.</p>
+  <div class="top-grid">
+    <div class="mini-card">
+      <h3>🎯 SCORE PREDICTOR</h3>
+      <div class="mini-score" id="miniScore">-- / 180</div>
+      <div class="mini-sub">Your estimated practice performance</div>
+      <div class="mini-bars">
+        <i style="background:#ef4444"></i><i style="background:#f59e0b"></i>
+        <i style="background:#eab308"></i><i style="background:#22c55e"></i>
+        <i style="background:#0ea5e9"></i>
+      </div>
+    </div>
+    <div class="mini-card">
+      <h3>📊 SUBJECT PERFORMANCE</h3>
+      <div class="mini-score" style="font-size:19px">5 Subjects</div>
+      <div class="mini-sub">Biology · Chemistry · Physics · English · Logical Reasoning</div>
+    </div>
   </div>
 
-  <div class="grid">
-
-    <div class="card">
-      <div class="card-icon">📚</div>
-      <h3>MCQs Practice</h3>
-      <p>Subject, chapter and topic-wise practice.</p>
-      <span class="status">Coming Soon</span>
+  <h2 class="section-title">Your Score Predictor</h2>
+  <section class="gauge-panel">
+    <div class="gauge-wrap">
+      <svg viewBox="0 0 360 205" role="img" aria-label="Score predictor gauge">
+        <path d="M35 155 A145 145 0 0 1 325 155" fill="none" stroke="#edf1f6" stroke-width="23" stroke-linecap="round"/>
+        <path d="M35 155 A145 145 0 0 1 62 71" fill="none" stroke="#ef4444" stroke-width="23"/>
+        <path d="M62 71 A145 145 0 0 1 119 23" fill="none" stroke="#f97316" stroke-width="23"/>
+        <path d="M119 23 A145 145 0 0 1 180 10" fill="none" stroke="#eab308" stroke-width="23"/>
+        <path d="M180 10 A145 145 0 0 1 241 23" fill="none" stroke="#84cc16" stroke-width="23"/>
+        <path d="M241 23 A145 145 0 0 1 298 71" fill="none" stroke="#22c55e" stroke-width="23"/>
+        <path d="M298 71 A145 145 0 0 1 325 155" fill="none" stroke="#0ea5e9" stroke-width="23"/>
+        <g class="needle" id="needle">
+          <line x1="180" y1="155" x2="180" y2="42" stroke="#18365f" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="180" cy="155" r="11" fill="#18365f"/>
+        </g>
+      </svg>
+      <div class="gauge-number"><span id="scoreNumber">0</span><small>OUT OF 180</small></div>
     </div>
-
-    <div class="card">
-      <div class="card-icon">📝</div>
-      <h3>Mistakes Diary</h3>
-      <p>Save incorrect answers and understand your mistakes.</p>
-      <span class="status">Coming Soon</span>
+    <div class="gauge-label">Your estimated score will be based on your practice performance.</div>
+    <div class="gauge-controls">
+      <button onclick="showFeature('Score Predictor')">View Details</button>
+      <button class="secondary" onclick="showFeature('How Score Predictor Works')">How it works</button>
     </div>
+  </section>
 
-    <div class="card">
-      <div class="card-icon">🎯</div>
-      <h3>Score Predictor</h3>
-      <p>Track your estimated MDCAT score out of 180.</p>
-      <span class="status">Coming Soon</span>
-    </div>
-
-    <div class="card">
-      <div class="card-icon">📊</div>
-      <h3>Past Quizzes</h3>
-      <p>Review previous tests and track your results.</p>
-      <span class="status">Coming Soon</span>
-    </div>
-
-    <div class="card">
-      <div class="card-icon">💪</div>
-      <h3>Strengths & Weaknesses</h3>
-      <p>Discover strong and weak subjects and topics.</p>
-      <span class="status">Coming Soon</span>
-    </div>
-
-    <div class="card">
-      <div class="card-icon">🔥</div>
-      <h3>Streak Tracker</h3>
-      <p>Monitor your daily practice and consistency.</p>
-      <span class="status">Coming Soon</span>
-    </div>
-
-  </div>
-</section>
-
-<section class="container" id="features">
-  <div class="section-title">
-    <h2>Smart Learning Features</h2>
-    <p>Tools designed to make your preparation more effective.</p>
+  <h2 class="section-title">Strengths & Weaknesses</h2>
+  <div class="subject-grid">
+    <div class="subject"><div class="ring" style="--p:0"><span>--%</span></div><b>Biology</b><small>Not enough data</small></div>
+    <div class="subject"><div class="ring" style="--p:0"><span>--%</span></div><b>Chemistry</b><small>Not enough data</small></div>
+    <div class="subject"><div class="ring" style="--p:0"><span>--%</span></div><b>Physics</b><small>Not enough data</small></div>
+    <div class="subject"><div class="ring" style="--p:0"><span>--%</span></div><b>English</b><small>Not enough data</small></div>
+    <div class="subject"><div class="ring" style="--p:0"><span>--%</span></div><b>Logical Reasoning</b><small>Not enough data</small></div>
   </div>
 
-  <div class="grid">
-
-    <div class="card">
-      <div class="card-icon">🧠</div>
-      <h3>Smart Revision</h3>
-      <p>Revise important and weak concepts at the right time.</p>
-      <span class="status">Coming Soon</span>
-    </div>
-
-    <div class="card">
-      <div class="card-icon">📈</div>
-      <h3>Concept-wise Accuracy</h3>
-      <p>Understand your performance for each concept.</p>
-      <span class="status">Coming Soon</span>
-    </div>
-
-    <div class="card">
-      <div class="card-icon">⚡</div>
-      <h3>Difficulty Analytics</h3>
-      <p>Analyze your Low, Moderate and Difficult questions.</p>
-      <span class="status">Coming Soon</span>
-    </div>
-
-    <div class="card">
-      <div class="card-icon">🧪</div>
-      <h3>Smart Test Generator</h3>
-      <p>Create tests according to your own preferences.</p>
-      <span class="status">Coming Soon</span>
-    </div>
-
-    <div class="card">
-      <div class="card-icon">🎓</div>
-      <h3>Confidence Tracking</h3>
-      <p>Record how confident you feel about each answer.</p>
-      <span class="status">Coming Soon</span>
-    </div>
-
-    <div class="card">
-      <div class="card-icon">🔖</div>
-      <h3>Bookmarks</h3>
-      <p>Save important MCQs for future revision.</p>
-      <span class="status">Coming Soon</span>
-    </div>
-
-    <div class="card">
-      <div class="card-icon">📅</div>
-      <h3>Daily & Weekly Reports</h3>
-      <p>Understand your progress over time.</p>
-      <span class="status">Coming Soon</span>
-    </div>
-
-    <div class="card">
-      <div class="card-icon">📖</div>
-      <h3>Subject-wise Predictor</h3>
-      <p>View your estimated performance in each subject.</p>
-      <span class="status">Coming Soon</span>
-    </div>
-
-    <div class="card">
-      <div class="card-icon">🗓️</div>
-      <h3>Revision Schedule</h3>
-      <p>Organize revision according to your learning progress.</p>
-      <span class="status">Coming Soon</span>
-    </div>
-
+  <h2 class="section-title">MCQs Practice Zone</h2>
+  <div class="feature-grid">
+    <div class="feature" onclick="showFeature('MCQs Practice')"><div class="emoji">📝</div><h3>MCQs Practice</h3><p>Practice chapter-wise and topic-wise MCQs.</p><span class="tag">OPEN MODULE</span></div>
+    <div class="feature" onclick="showFeature('Mistakes Diary')"><div class="emoji">📕</div><h3>Mistakes Diary</h3><p>Save incorrect answers and understand why you got them wrong.</p><span class="tag">OPEN MODULE</span></div>
+    <div class="feature" onclick="showFeature('Quiz Generator')"><div class="emoji">⚙️</div><h3>Smart Test Generator</h3><p>Create a practice test using your selected subjects and chapters.</p><span class="tag">OPEN MODULE</span></div>
+    <div class="feature" onclick="showFeature('Past Quizzes')"><div class="emoji">📊</div><h3>Past Quizzes</h3><p>Review previous quizzes and re-attempt questions.</p><span class="tag">OPEN MODULE</span></div>
+    <div class="feature" onclick="showFeature('Bookmarks')"><div class="emoji">🔖</div><h3>Bookmarks</h3><p>Keep important questions together for revision.</p><span class="tag">OPEN MODULE</span></div>
+    <div class="feature" onclick="showFeature('Smart Revision')"><div class="emoji">🧠</div><h3>Smart Revision</h3><p>Plan revision around your practice performance.</p><span class="tag">OPEN MODULE</span></div>
   </div>
-</section>
 
-<section class="container" id="analyst">
-  <div class="ai-section">
-    <div class="card-icon">🤖</div>
-    <h2>Personal AI Study Analyst</h2>
-    <p>
-      Get insights from your practice history, identify weak
-      topics and receive suggestions for your next study session.
-    </p>
-    <span class="status">Coming Soon</span>
+  <h2 class="section-title">Your Learning Analytics</h2>
+  <div class="feature-grid">
+    <div class="feature" onclick="showFeature('Difficulty Analytics')"><div class="emoji">📶</div><h3>Difficulty Analytics</h3><p>Understand your performance at each difficulty level.</p></div>
+    <div class="feature" onclick="showFeature('Confidence Tracking')"><div class="emoji">🎯</div><h3>Confidence Tracking</h3><p>Track sure, somewhat sure and guessed answers.</p></div>
+    <div class="feature" onclick="showFeature('Streak Tracker')"><div class="emoji">🔥</div><h3>Streak Tracker</h3><p>Follow your daily practice consistency.</p></div>
+    <div class="feature" onclick="showFeature('Reports')"><div class="emoji">📅</div><h3>Daily & Weekly Reports</h3><p>See your practice activity and progress.</p></div>
+    <div class="feature" onclick="showFeature('Concept Accuracy')"><div class="emoji">💡</div><h3>Concept-wise Accuracy</h3><p>Find topics that need more attention.</p></div>
+    <div class="feature" onclick="showFeature('Subject Reports')"><div class="emoji">📚</div><h3>Subject-wise Reports</h3><p>Compare your performance across subjects.</p></div>
   </div>
-</section>
 
-<footer>
-  <strong>MDCAT Journey with Merit Rise</strong>
-  <p>Prepare. Practice. Progress.</p>
-  <p>© 2026 MDCAT Journey with Merit Rise</p>
-</footer>
+  <section class="panel">
+    <h3>🤖 Personal AI Study Analyst</h3>
+    <p>Your study analysis area. It will use your quiz attempts, mistakes and topic performance to suggest what to practise next. Real personalised analysis will become available after the database is connected.</p>
+    <button class="action-btn" onclick="showFeature('Personal AI Study Analyst')">Explore Study Analyst</button>
+  </section>
+</main>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box">
+    <h2 id="modalTitle">Module</h2>
+    <div id="modalContent"></div>
+    <div class="modal-actions">
+      <button onclick="closeModal()" style="background:#edf2f8;color:#29415f">Close</button>
+    </div>
+  </div>
+</div>
+
+<footer>© 2026 MDCAT Journey with Merit Rise · Prepare. Practice. Progress.</footer>
 
 <script>
-function toggleMenu() {
-  document.getElementById("navigation").classList.toggle("open");
+function openMenu(){
+ document.getElementById('drawer').classList.add('open');
+ document.getElementById('overlay').classList.add('show');
 }
-
-function closeMenu() {
-  document.getElementById("navigation").classList.remove("open");
+function closeMenu(){
+ document.getElementById('drawer').classList.remove('open');
+ document.getElementById('overlay').classList.remove('show');
 }
+function goHome(){
+ closeMenu();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function closeModal(){
+ document.getElementById('modal').classList.remove('show');
+}
+function showFeature(name){
+ closeMenu();
+ const title=document.getElementById('modalTitle');
+ const content=document.getElementById('modalContent');
+ title.textContent=name;
+ if(name==='Quiz Generator'){
+  content.innerHTML=`
+   <p>Create your test by selecting each step. This is a front-end preview; question generation will be connected to the MCQ database later.</p>
+   <label>1. Select Subject</label>
+   <select id="subject"><option>Biology</option><option>Chemistry</option><option>Physics</option><option>English</option><option>Logical Reasoning</option></select>
+   <label>2. Select Chapter</label>
+   <select id="chapter"><option>All Chapters</option><option>Chapter 1</option><option>Chapter 2</option><option>Chapter 3</option></select>
+   <label>3. Select Difficulty</label>
+   <select id="difficulty"><option>All Levels</option><option>Low</option><option>Moderate</option><option>Difficult</option></select>
+   <label>4. Number of Questions</label>
+   <select id="count"><option>10</option><option>20</option><option>30</option><option>50</option><option>100</option></select>
+   <button class="action-btn" onclick="generatePreview()">5. Generate Quiz</button>
+   <p id="quizResult"></p>`;
+ }else if(name==='MCQs Practice'){
+  content.innerHTML=`<p>Select a subject to begin chapter-wise MCQ practice. The actual question bank will be connected in the next development stage.</p>
+  <select><option>Biology</option><option>Chemistry</option><option>Physics</option><option>English</option><option>Logical Reasoning</option></select>
+  <p><b>Practice modes planned:</b> Chapter-wise · Topic-wise · Difficulty-wise</p>`;
+ }else if(name==='Mistakes Diary'){
+  content.innerHTML=`<p>Incorrectly answered questions will be saved here automatically after the MCQ system and database are connected.</p><p>When reviewing a mistake, the student will be asked why the answer was incorrect:</p><ul><li>Confused between options</li><li>Concept unknown</li><li>Concept not revised</li><li>Careless mistake</li><li>Other reason</li></ul>`;
+ }else if(name==='Past Quizzes'){
+  content.innerHTML=`<p>Your quiz history will show:</p><ul><li>Total Quizzes</li><li>Total Questions</li><li>Correct and Incorrect Questions</li><li>Average Score</li><li>Subject-wise Filters</li><li>Review and Re-attempt</li></ul><p>Review-only activity will not increase your Score Predictor. Re-attempts will have reduced weight.</p>`;
+ }else if(name==='Score Predictor'||name==='How Score Predictor Works'){
+  content.innerHTML=`<p>The estimated score will be calculated from meaningful practice performance, accuracy and attempt history. First attempts will carry more weight than re-attempts. Simply reviewing an old quiz will not increase the predictor.</p><p><b>Maximum displayed score:</b> 180</p><p>It is a practice estimate, not an official MDCAT result.</p>`;
+ }else if(name==='Strengths & Weaknesses'){
+  content.innerHTML=`<p>Subject, chapter and topic performance will be grouped into:</p><ul><li>Strong areas</li><li>Average areas</li><li>Areas needing improvement</li></ul><p>The system will avoid making strong conclusions from only a few questions.</p>`;
+ }else if(name==='Personal AI Study Analyst'){
+  content.innerHTML=`<p>Your study analyst is planned to review recent attempts, mistakes and weak topics, then suggest a useful practice plan. It will start with free rule-based analysis. More advanced AI features may need a separate service later.</p>`;
+ }else{
+  content.innerHTML=`<p>This module is part of the planned MDCAT Practice Zone. Its real data and working features will be connected after the MCQ database is ready.</p>`;
+ }
+ document.getElementById('modal').classList.add('show');
+}
+function generatePreview(){
+ const s=document.getElementById('subject').value;
+ const c=document.getElementById('chapter').value;
+ const d=document.getElementById('difficulty').value;
+ const n=document.getElementById('count').value;
+ document.getElementById('quizResult').textContent=
+ 'Your selection: '+s+' · '+c+' · '+d+' · '+n+' questions. The real quiz will work after the question bank is connected.';
+}
+function updateGauge(score){
+ score=Math.max(0,Math.min(180,score));
+ document.getElementById('scoreNumber').textContent=score;
+ document.getElementById('miniScore').textContent=score+' / 180';
+ const angle=-90+(score/180)*180;
+ document.getElementById('needle').style.transform='rotate('+angle+'deg)';
+}
+updateGauge(0);
 </script>
-
 </body>
 </html>
