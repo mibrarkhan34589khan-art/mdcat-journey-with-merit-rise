@@ -1,0 +1,454 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="MDCAT Journey with Merit Rise - Practice MDCAT MCQs, track your performance and improve your preparation.">
+
+<title>MDCAT Journey with Merit Rise</title>
+
+<style>
+:root {
+  --blue: #155eaa;
+  --navy: #10345f;
+  --cyan: #16b8d4;
+  --light: #eff8ff;
+  --text: #20334b;
+  --muted: #68788b;
+  --border: #e3eaf1;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #ffffff;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+header {
+  background: var(--navy);
+  color: white;
+  padding: 16px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: .5px;
+}
+
+.logo span {
+  color: #48d4ef;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.menu-btn {
+  display: none;
+  border: 0;
+  background: transparent;
+  color: white;
+  font-size: 27px;
+}
+
+.hero {
+  margin: 28px auto;
+  width: 90%;
+  max-width: 1150px;
+  padding: 65px 25px;
+  border-radius: 20px;
+  text-align: center;
+  color: white;
+  background: linear-gradient(125deg, #10345f, #1679bf);
+}
+
+.hero .tag {
+  color: #a9edff;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+}
+
+.hero h1 {
+  font-size: clamp(30px, 5vw, 48px);
+  margin: 15px 0;
+  line-height: 1.2;
+}
+
+.hero p {
+  max-width: 620px;
+  margin: 0 auto 20px;
+  color: #e4f3ff;
+}
+
+.btn {
+  display: inline-block;
+  padding: 13px 22px;
+  background: white;
+  color: var(--blue);
+  border-radius: 9px;
+  font-weight: bold;
+  text-decoration: none;
+  margin: 7px;
+}
+
+.btn-outline {
+  border: 1px solid white;
+  color: white;
+  background: transparent;
+}
+
+.container {
+  width: 90%;
+  max-width: 1150px;
+  margin: 45px auto;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.section-title h2 {
+  font-size: 27px;
+  color: var(--navy);
+}
+
+.section-title p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 6px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+}
+
+.card {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px;
+  background: white;
+  transition: .2s;
+}
+
+.card:hover {
+  border-color: var(--cyan);
+  transform: translateY(-3px);
+}
+
+.card-icon {
+  font-size: 27px;
+  margin-bottom: 10px;
+}
+
+.card h3 {
+  color: var(--blue);
+  font-size: 17px;
+  margin-bottom: 7px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.status {
+  display: inline-block;
+  margin-top: 13px;
+  font-size: 11px;
+  color: #1473a8;
+  background: #e9f7ff;
+  padding: 4px 9px;
+  border-radius: 20px;
+}
+
+.ai-section {
+  background: var(--light);
+  border: 1px solid #d8edfb;
+  border-radius: 17px;
+  padding: 30px;
+  text-align: center;
+}
+
+.ai-section h2 {
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+
+.ai-section p {
+  color: var(--muted);
+  max-width: 650px;
+  margin: auto;
+}
+
+footer {
+  background: var(--navy);
+  color: white;
+  text-align: center;
+  padding: 28px 15px;
+  margin-top: 55px;
+}
+
+footer p {
+  color: #d3e7fa;
+  font-size: 13px;
+  margin-top: 7px;
+}
+
+@media(max-width: 750px) {
+  nav {
+    display: none;
+    position: absolute;
+    top: 65px;
+    left: 0;
+    width: 100%;
+    background: var(--navy);
+    padding: 20px;
+    flex-direction: column;
+    z-index: 5;
+  }
+
+  nav.open {
+    display: flex;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero {
+    padding: 45px 18px;
+  }
+}
+
+@media(max-width: 430px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .container {
+    margin: 32px auto;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">MDCAT JOURNEY <span>✦</span></div>
+
+  <button class="menu-btn" onclick="toggleMenu()"
+    aria-label="Open navigation">☰</button>
+
+  <nav id="navigation">
+    <a href="#home" onclick="closeMenu()">Home</a>
+    <a href="#practice" onclick="closeMenu()">Practice Zone</a>
+    <a href="#features" onclick="closeMenu()">Features</a>
+    <a href="#analyst" onclick="closeMenu()">AI Analyst</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="tag">WITH MERIT RISE</div>
+
+  <h1>Your MDCAT Journey<br>Starts Here.</h1>
+
+  <p>
+    Practice smarter, understand your mistakes,
+    track your progress and prepare with confidence.
+  </p>
+
+  <a href="#practice" class="btn">Explore Practice Zone</a>
+  <a href="#features" class="btn btn-outline">Explore Features</a>
+</section>
+
+<section class="container" id="practice">
+  <div class="section-title">
+    <h2>Practice Zone</h2>
+    <p>Your preparation, organized in one place.</p>
+  </div>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-icon">📚</div>
+      <h3>MCQs Practice</h3>
+      <p>Subject, chapter and topic-wise practice.</p>
+      <span class="status">Coming Soon</span>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">📝</div>
+      <h3>Mistakes Diary</h3>
+      <p>Save incorrect answers and understand your mistakes.</p>
+      <span class="status">Coming Soon</span>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">🎯</div>
+      <h3>Score Predictor</h3>
+      <p>Track your estimated MDCAT score out of 180.</p>
+      <span class="status">Coming Soon</span>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">📊</div>
+      <h3>Past Quizzes</h3>
+      <p>Review previous tests and track your results.</p>
+      <span class="status">Coming Soon</span>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">💪</div>
+      <h3>Strengths & Weaknesses</h3>
+      <p>Discover strong and weak subjects and topics.</p>
+      <span class="status">Coming Soon</span>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">🔥</div>
+      <h3>Streak Tracker</h3>
+      <p>Monitor your daily practice and consistency.</p>
+      <span class="status">Coming Soon</span>
+    </div>
+
+  </div>
+</section>
+
+<section class="container" id="features">
+  <div class="section-title">
+    <h2>Smart Learning Features</h2>
+    <p>Tools designed to make your preparation more effective.</p>
+  </div>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-icon">🧠</div>
+      <h3>Smart Revision</h3>
+      <p>Revise important and weak concepts at the right time.</p>
+      <span class="status">Coming Soon</span>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">📈</div>
+      <h3>Concept-wise Accuracy</h3>
+      <p>Understand your performance for each concept.</p>
+      <span class="status">Coming Soon</span>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">⚡</div>
+      <h3>Difficulty Analytics</h3>
+      <p>Analyze your Low, Moderate and Difficult questions.</p>
+      <span class="status">Coming Soon</span>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">🧪</div>
+      <h3>Smart Test Generator</h3>
+      <p>Create tests according to your own preferences.</p>
+      <span class="status">Coming Soon</span>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">🎓</div>
+      <h3>Confidence Tracking</h3>
+      <p>Record how confident you feel about each answer.</p>
+      <span class="status">Coming Soon</span>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">🔖</div>
+      <h3>Bookmarks</h3>
+      <p>Save important MCQs for future revision.</p>
+      <span class="status">Coming Soon</span>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">📅</div>
+      <h3>Daily & Weekly Reports</h3>
+      <p>Understand your progress over time.</p>
+      <span class="status">Coming Soon</span>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">📖</div>
+      <h3>Subject-wise Predictor</h3>
+      <p>View your estimated performance in each subject.</p>
+      <span class="status">Coming Soon</span>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">🗓️</div>
+      <h3>Revision Schedule</h3>
+      <p>Organize revision according to your learning progress.</p>
+      <span class="status">Coming Soon</span>
+    </div>
+
+  </div>
+</section>
+
+<section class="container" id="analyst">
+  <div class="ai-section">
+    <div class="card-icon">🤖</div>
+    <h2>Personal AI Study Analyst</h2>
+    <p>
+      Get insights from your practice history, identify weak
+      topics and receive suggestions for your next study session.
+    </p>
+    <span class="status">Coming Soon</span>
+  </div>
+</section>
+
+<footer>
+  <strong>MDCAT Journey with Merit Rise</strong>
+  <p>Prepare. Practice. Progress.</p>
+  <p>© 2026 MDCAT Journey with Merit Rise</p>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById("navigation").classList.toggle("open");
+}
+
+function closeMenu() {
+  document.getElementById("navigation").classList.remove("open");
+}
+</script>
+
+</body>
+</html>
