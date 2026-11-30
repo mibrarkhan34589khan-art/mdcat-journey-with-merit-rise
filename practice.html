@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -123,7 +124,8 @@ footer{text-align:center;padding:25px 12px;color:#8795a8;font-size:12px}
  © 2026 Merit Rise Academy · All Rights Reserved
 </footer>
 
-<script src="biology-data.js"></script>
+<!-- UPDATED FILE PATH -->
+<script src="JS/biology-data.js"></script>
 
 <script>
 let currentSubject = "";
@@ -145,7 +147,7 @@ function selectSubject(subject){
 
  if(subject==="Biology"){
   if(!Array.isArray(window.BIOLOGY_DATA)){
-   list.innerHTML='<div class="empty">Biology data could not be loaded. Please check biology-data.js.</div>';
+   list.innerHTML='<div class="empty">Biology data could not be loaded. Please check JS/biology-data.js.</div>';
    return;
   }
 
