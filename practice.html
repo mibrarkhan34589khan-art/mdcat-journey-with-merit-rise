@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merit Rise Academy | MCQs Practice</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Arial,sans-serif;
+  background:#f4f7fc;
+  color:#172b4d;
+}
+header{
+  background:linear-gradient(120deg,#102c50,#1765ae);
+  color:white;
+  padding:23px 18px;
+}
+.header-inner{max-width:1050px;margin:auto}
+header h1{font-size:22px;margin-bottom:7px}
+header p{font-size:13px;color:#dceaff}
+main{max-width:1050px;margin:auto;padding:22px 15px}
+.welcome{
+  background:white;padding:20px;border-radius:14px;
+  box-shadow:0 3px 14px #17365d12;margin-bottom:22px;
+}
+.welcome h2{font-size:21px;margin-bottom:8px}
+.welcome p{color:#64748b;font-size:14px;line-height:1.6}
+.section-title{font-size:19px;margin:24px 0 13px}
+.subjects{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:12px;
+}
+.subject{
+  background:white;border:1px solid #e0e8f2;border-radius:13px;
+  padding:17px 12px;text-align:left;cursor:pointer;
+  transition:.2s;color:#172b4d;
+}
+.subject:hover,.subject.active{
+  border:2px solid #2474ca;background:#eef6ff;
+}
+.subject strong{display:block;font-size:15px;margin-bottom:6px}
+.subject span{font-size:12px;color:#718096}
+.panel{
+  background:white;border-radius:14px;padding:19px;
+  margin-top:22px;box-shadow:0 3px 14px #17365d10;
+}
+.panel h3{font-size:18px;margin-bottom:8px}
+.note{font-size:13px;color:#64748b;line-height:1.6;margin-bottom:15px}
+.chapters{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:10px;
+}
+.chapter{
+  border:1px solid #e1e8f0;border-radius:10px;
+  padding:13px 11px;background:#fff;text-align:left;
+  cursor:pointer;color:#243b5a;font-size:13px;line-height:1.4;
+}
+.chapter:hover,.chapter.active{
+  border-color:#2474ca;background:#eef6ff;color:#145ca8;
+}
+.chapter small{display:block;color:#8795a8;margin-bottom:5px}
+.empty{
+  background:#f5f8fc;padding:17px;border-radius:10px;
+  color:#64748b;font-size:13px;line-height:1.6;
+}
+.back{
+  border:0;background:#e9f2fc;color:#145ca8;
+  padding:10px 14px;border-radius:8px;cursor:pointer;
+  margin-bottom:15px;font-weight:bold;
+}
+footer{
+  text-align:center;padding:25px 12px;color:#8795a8;
+  font-size:12px;
+}
+.hidden{display:none}
+@media(min-width:650px){
+  .subjects{grid-template-columns:repeat(3,1fr)}
+  .chapters{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <h1>MDCAT Journey with Merit Rise</h1>
+    <p>Prepare. Practice. Progress.</p>
+  </div>
+</header>
+
+<main>
+
+  <section class="welcome">
+    <h2>Welcome to MCQs Practice Zone</h2>
+    <p>
+      Choose your subject, select a chapter and prepare yourself
+      for MDCAT through focused practice.
+    </p>
+  </section>
+
+  <h2 class="section-title">Choose Your Subject</h2>
+
+  <section class="subjects" id="subjects">
+
+    <button class="subject" onclick="selectSubject('Biology')">
+      <strong>🧬 Biology</strong>
+      <span>Explore Biology Chapters</span>
+    </button>
+
+    <button class="subject" onclick="selectSubject('Chemistry')">
+      <strong>⚗️ Chemistry</strong>
+      <span>Explore Chemistry Chapters</span>
+    </button>
+
+    <button class="subject" onclick="selectSubject('Physics')">
+      <strong>⚡ Physics</strong>
+      <span>Explore Physics Chapters</span>
+    </button>
+
+    <button class="subject" onclick="selectSubject('English')">
+      <strong>📘 English</strong>
+      <span>English Practice</span>
+    </button>
+
+    <button class="subject" onclick="selectSubject('Logical Reasoning')">
+      <strong>🧠 Logical Reasoning</strong>
+      <span>Reasoning Practice</span>
+    </button>
+
+  </section>
+
+  <section class="panel hidden" id="chapterPanel">
+    <button class="back" onclick="goBack()">← All Subjects</button>
+    <h3 id="subjectTitle">Select a Chapter</h3>
+    <p class="note">
+      Choose a chapter to continue to topic-wise practice.
+    </p>
+    <div class="chapters" id="chapterList"></div>
+  </section>
+
+  <section class="panel hidden" id="topicPanel">
+    <button class="back" onclick="backToChapters()">← Back to Chapters</button>
+    <h3 id="chapterTitle">Selected Chapter</h3>
+    <p class="note">Your selected chapter is ready for topic-wise practice.</p>
+    <div class="empty" id="topicMessage">
+      Topics and MCQs will be added in the next development step.
+      Each MCQ will include four options, the correct answer and a
+      complete explanation in English.
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 Merit Rise Academy · All Rights Reserved
+</footer>
+
+<script>
+
+const biologyChapters = [
+"BIOTECHNOLOGY",
+"HOMEOSTASIS",
+"DIGESTION",
+"RESPIRATION",
+"IMMUNITY",
+"CIRCULATION",
+"INHERITANCE",
+"SUPPORT & MOVEMENT",
+"REPRODUCTION",
+"EVOLUTION",
+"ENZYMES",
+"COORDINATION & CONTROL",
+"CELL STRUCTURE & FUNCTION",
+"BIOLOGICAL MOLECULES",
+"BIOENERGETICS",
+"ACELLULAR LIFE"
+];
+
+let currentSubject = "";
+let currentChapter = "";
+
+function selectSubject(subject) {
+  currentSubject = subject;
+
+  document.querySelectorAll(".subject").forEach(button => {
+    button.classList.remove("active");
+    if(button.textContent.includes(subject)){
+      button.classList.add("active");
+    }
+  });
+
+  document.getElementById("subjectTitle").textContent =
+    subject + " — Chapters";
+
+  const list = document.getElementById("chapterList");
+  list.innerHTML = "";
+
+  if(subject === "Biology") {
+    biologyChapters.forEach((chapter,index) => {
+      const button = document.createElement("button");
+      button.className = "chapter";
+      button.innerHTML =
+        "<small>Chapter " + (index+1) + "</small>" + chapter;
+
+      button.onclick = () => selectChapter(chapter,button);
+      list.appendChild(button);
+    });
+  } else {
+    list.innerHTML =
+      '<div class="empty" style="grid-column:1/-1">' +
+      subject + ' chapter list will be added in the next step. ' +
+      'Your selected subject is ready for setup.' +
+      '</div>';
+  }
+
+  document.getElementById("chapterPanel").classList.remove("hidden");
+  document.getElementById("topicPanel").classList.add("hidden");
+
+  document.getElementById("chapterPanel").scrollIntoView({
+    behavior:"smooth"
+  });
+}
+
+function selectChapter(chapter,button) {
+  currentChapter = chapter;
+
+  document.querySelectorAll(".chapter").forEach(item => {
+    item.classList.remove("active");
+  });
+
+  button.classList.add("active");
+
+  document.getElementById("chapterTitle").textContent =
+    currentSubject + " — " + chapter;
+
+  document.getElementById("topicPanel").classList.remove("hidden");
+
+  document.getElementById("topicPanel").scrollIntoView({
+    behavior:"smooth"
+  });
+}
+
+function goBack() {
+  document.getElementById("chapterPanel").classList.add("hidden");
+  document.getElementById("topicPanel").classList.add("hidden");
+  document.querySelectorAll(".subject").forEach(button => {
+    button.classList.remove("active");
+  });
+}
+
+function backToChapters() {
+  document.getElementById("topicPanel").classList.add("hidden");
+  document.getElementById("chapterPanel").scrollIntoView({
+    behavior:"smooth"
+  });
+}
+
+</script>
+
+</body>
+</html>
