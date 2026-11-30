@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biology MCQs | MDCAT Journey with Merit Rise</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7fc;font-family:Arial,sans-serif;color:#193253}
+header{background:linear-gradient(120deg,#102b55,#1769e8);color:white;padding:20px 16px}
+header h2{margin:0;font-size:20px}
+header p{margin:7px 0 0;font-size:12px;color:#dcecff}
+main{max-width:850px;margin:auto;padding:18px 13px 100px}
+h1{font-size:23px;margin:12px 0}
+.intro{color:#718096;font-size:14px;line-height:1.6}
+.count{font-size:12px;color:#1769e8;font-weight:bold;margin:20px 0 12px}
+.chapter{
+display:flex;align-items:center;gap:14px;
+background:white;padding:17px 14px;margin-bottom:11px;
+border:1px solid #e5eaf2;border-radius:15px;
+box-shadow:0 3px 12px #17365d0b;cursor:pointer;
+}
+.chapter.selected{background:#fff0f5;border:1px solid #a90043}
+.number{background:#fff0f5;color:#a90043;padding:12px;
+border-radius:10px;font-weight:bold;min-width:48px;text-align:center}
+.chapter.selected .number{background:#a90043;color:white}
+.name{font-size:14px;font-weight:bold;flex:1;line-height:1.5}
+.circle{width:22px;height:22px;border:2px solid #cbd5e1;border-radius:50%}
+.selected .circle{background:#a90043;border:6px solid #a90043;box-shadow:inset 0 0 0 3px white}
+.bottom{
+position:fixed;bottom:0;left:0;right:0;background:white;
+padding:14px 16px;display:flex;align-items:center;
+justify-content:space-between;box-shadow:0 -4px 18px #102b5510;
+}
+.bottom span{font-size:13px;color:#718096}
+button{background:#a90043;color:white;border:0;border-radius:12px;
+padding:15px 27px;font-size:16px;font-weight:bold;cursor:pointer}
+</style>
+</head>
+<body>
+<header>
+<h2>MDCAT JOURNEY WITH MERIT RISE</h2>
+<p>BIOLOGY MCQs PRACTICE ZONE</p>
+</header>
+<main>
+<h1>Select Chapters</h1>
+<p class="intro">Select one or multiple Biology chapters to prepare your practice quiz.</p>
+<div class="count">BIOLOGY — 16 CHAPTERS</div>
+<div id="chapters"></div>
+</main>
+<div class="bottom">
+<span id="total">0 Chapters Selected</span>
+<button onclick="continuePractice()">Next →</button>
+</div>
+<script>
+const chapters=[
+"BIOTECHNOLOGY",
+"HOMEOSTASIS",
+"DIGESTION",
+"RESPIRATION",
+"IMMUNITY",
+"CIRCULATION",
+"INHERITANCE",
+"SUPPORT & MOVEMENT",
+"REPRODUCTION",
+"EVOLUTION",
+"ENZYMES",
+"COORDINATION & CONTROL / NERVOUS & CHEMICAL COORDINATION",
+"CELL STRUCTURE & FUNCTION",
+"BIOLOGICAL MOLECULES",
+"BIOENERGETICS / CELLULAR RESPIRATION",
+"ACELLULAR LIFE"
+];
+let selected=[];
+const area=document.getElementById("chapters");
+chapters.forEach((name,index)=>{
+const card=document.createElement("div");
+card.className="chapter";
+card.innerHTML=`<div class="number">${String(index+1).padStart(2,"0")}</div><div class="name">${name}</div><div class="circle"></div>`;
+card.onclick=()=>{
+if(selected.includes(index))selected=selected.filter(x=>x!==index);
+else selected.push(index);
+card.classList.toggle("selected");
+document.getElementById("total").textContent=selected.length+" Chapters Selected";
+};
+area.appendChild(card);
+});
+function continuePractice(){
+if(selected.length===0){
+alert("Please select at least one chapter.");
+return;
+}
+alert("Selected chapters: "+selected.map(i=>chapters[i]).join(", ")+". Topics and MCQs will be added in the next stage.");
+}
+</script>
+</body>
+</html>
